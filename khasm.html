@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحقق من كود الخصم | ساحة اللاعبين</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000;
+  --card:rgba(20,20,20,0.75);
+  --acc:#00f2ea;
+  --acc2:#ff0050;
+  --text:#fff;
+  --muted:#888;
+}
+*{box-sizing:border-box;}
+html,body{height:100%; margin:0; font-family:'Cairo',sans-serif;}
+body{background:#000; color:var(--text); overflow-x:hidden;}
+.hero{
+  position:relative; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:16px;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute; inset:0;
+  background: radial-gradient(circle at 20% 30%, var(--acc) 0%, transparent 30%),
+              radial-gradient(circle at 70% 60%, var(--acc2) 0%, transparent 30%);
+  background-size: 400% 400%;
+  animation: flowBG 20s linear infinite;
+  filter: blur(120px);
+  z-index:0;
+}
+@keyframes flowBG{
+  0%{background-position:0% 0%, 100% 100%;}
+  50%{background-position:100% 100%, 0% 0%;}
+  100%{background-position:0% 0%, 100% 100%;}
+}
+.wrap{position:relative; width:100%; max-width:480px; margin:auto; z-index:1;}
+.card{
+  background:var(--card); border-radius:24px; padding:32px; box-shadow:0 0 20px rgba(0,0,0,0.8),0 0 10px var(--acc);
+  backdrop-filter: blur(12px) saturate(180%);
+  text-align:center;
+}
+h1{margin:0 0 12px; font-size:clamp(22px,5vw,28px);}
+label{display:block; font-size:14px; color:var(--muted); margin-bottom:6px;}
+input{width:100%; padding:12px; border-radius:12px; border:1px solid #222; background:#111; color:#fff; margin-bottom:14px; outline:none;}
+input:focus{border-color:var(--acc); box-shadow:0 0 10px var(--acc);}
+button.cta{padding:14px; width:100%; border-radius:12px; border:none; background:linear-gradient(135deg,var(--acc),var(--acc2)); color:#fff; font-weight:800; cursor:pointer; box-shadow:0 6px 20px var(--acc);}
+button.cta:hover{transform:translateY(-2px) scale(1.02);}
+.message{margin-top:12px; font-size:0.95em;}
+.success{color:#00ff99;}
+.error{color:#ff0050;}
+.footer{text-align:center; font-size:13px; color:#888; margin-top:20px;}
+</style>
+</head>
+<body>
+<section class="hero">
+<div class="wrap">
+  <div class="card">
+    <h1>أدخل كود الخصم</h1>
+    <p>اكتب كود الخصم لتتمكن من اختيار باقات العملات.</p>
+    <input id="discountCode" type="text" placeholder="أدخل الكود هنا">
+    <button class="cta" id="checkBtn">تحقق</button>
+    <div class="message" id="message"></div>
+  </div>
+  <div class="footer">  Tik Tok © <span id="year"></span></div>
+</div>
+</section>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// قائمة الأكواد الصحيحة
+const validCodes = ["H3ui9pA92", "9oAmlp91jw", "J02os9109x"];
+const btn = document.getElementById('checkBtn');
+const msg = document.getElementById('message');
+
+btn.addEventListener('click', ()=>{
+  const code = document.getElementById('discountCode').value.trim();
+  if(code === ""){
+    msg.textContent = "يرجى كتابة كود الخصم أولاً!";
+    msg.className="message error";
+    return;
+  }
+  if(validCodes.includes(code)){
+    msg.textContent = "ممتاز! كود الخصم صحيح ✅";
+    msg.className="message success";
+    setTimeout(()=>{ window.location.href='tik.html'; }, 1500);
+  }else{
+    msg.textContent = "عذراً، كود الخصم خاطئ ❌";
+    msg.className="message error";
+  }
+});
+</script>
+</body>
+</html>

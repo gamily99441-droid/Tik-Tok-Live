@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>اختر باقة عملات تيك توك | ساحة اللاعبين</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000000;
+  --card:rgba(20,20,20,0.75);
+  --acc:#00f2ea;
+  --acc2:#ff0050;
+  --acc3:#fff600;
+  --text:#ffffff;
+  --muted:#bbbbbb;
+  --glass: rgba(16,20,37,0.65);
+}
+*{box-sizing:border-box;}
+html,body{height:100%; margin:0; font-family:'Cairo',sans-serif; color:var(--text);}
+body{overflow-x:hidden;}
+.hero{
+  position:relative; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:16px;
+  background:#000; overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute; inset:0;
+  background: radial-gradient(circle at 20% 30%, var(--acc) 0%, transparent 30%),
+              radial-gradient(circle at 70% 60%, var(--acc2) 0%, transparent 30%),
+              radial-gradient(circle at 50% 80%, var(--acc3) 0%, transparent 30%);
+  background-size: 400% 400%;
+  animation: flowBG 20s linear infinite;
+  filter: blur(120px);
+  z-index:0;
+}
+@keyframes flowBG{
+  0%{background-position:0% 0%, 100% 100%, 50% 50%;}
+  50%{background-position:100% 100%, 0% 0%, 50% 50%;}
+  100%{background-position:0% 0%, 100% 100%, 50% 50%;}
+}
+.wrap{position:relative; width:100%; max-width:480px; margin:auto; z-index:1;}
+.card{
+  background:var(--card); border-radius:24px; padding:32px; box-shadow:0 0 20px rgba(0,0,0,0.8), 0 0 10px var(--acc);
+  backdrop-filter: blur(12px) saturate(180%);
+  text-align:center; transition:0.3s all ease-in-out;
+}
+.card:hover{
+  box-shadow:0 0 30px var(--acc),0 0 20px var(--acc2);
+  transform: translateY(-4px);
+}
+h1{margin:0 0 12px; font-size:clamp(22px,5vw,28px);}
+p.note{color:var(--acc); font-size:0.95em; margin-bottom:14px;}
+.options{display:grid; gap:14px;}
+.option{
+  background:#111; border:1px solid #222; border-radius:14px; padding:14px;
+  cursor:pointer; font-weight:600; transition:0.3s;
+}
+.option:hover{
+  border-color:var(--acc); box-shadow:0 0 10px var(--acc),0 0 8px var(--acc2);
+  transform:translateY(-2px);
+}
+.footer{text-align:center; font-size:13px; color:#888; margin-top:20px}
+.cta{margin-top:16px; padding:12px 24px; border-radius:12px; background:linear-gradient(135deg,var(--acc),var(--acc2)); border:none; font-weight:bold; cursor:pointer; box-shadow:0 6px 20px var(--acc),0 0 15px var(--acc2);}
+.cta:hover{transform:translateY(-2px) scale(1.02); box-shadow:0 10px 25px var(--acc),0 0 20px var(--acc2);}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="wrap">
+    <!-- اختيار باقة -->
+    <div class="card" id="selectionCard">
+      <h1>اختر باقة عملات تيك توك</h1>
+      <p class="note">تحقق من كتابة معرّف حسابك بشكل صحيح حتى تصلك العملات.</p>
+      <div class="options">
+        <div class="option">100 عملة</div>
+        <div class="option">500 عملة</div>
+        <div class="option">1,000 عملة</div>
+        <div class="option">5,000 عملة</div>
+        <div class="option">10,000 عملة</div>
+        <div class="option">50,000 عملة</div>
+      </div>
+    </div>
+
+    <!-- بطاقة نجاح -->
+    <div class="card" id="successCard" style="display:none;">
+      <h1>تم الشحن بنجاح 🤩</h1>
+      <p style="font-size:0.95em; margin-top:10px;">ستصلك العملات إلى حسابك خلال 1 دقيقة. شكراً لاستخدامك خدمتنا.</p>
+      <button class="cta" onclick="location.href='about.html'">العودة للرئيسية</button>
+    </div>
+
+    <div class="footer"> Tik Tok  — © <span id="year"></span></div>
+  </div>
+</section>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+document.querySelectorAll('.option').forEach(opt=>{
+  opt.addEventListener('click',()=>{
+    document.getElementById('selectionCard').style.display='none';
+    document.getElementById('successCard').style.display='block';
+  });
+});
+</script>
+</body>
+</html>
